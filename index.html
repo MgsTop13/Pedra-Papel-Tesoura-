@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pedra Papel Tesoura</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+	    <h1 class="title">Pedra Papel Tesoura</h1>
+        
+        <div class="img">
+            <div class="player">
+                <h2>Sua escolha 👤</h2>
+                <select name="suaEscolha" id="player">
+                    <option value="pedra">🪨</option>
+                    <option value="papel">📄</option>
+                    <option value="tesoura">✂️</option>
+                </select>
+            </div>
+            
+            <div class="bot">
+                <h2>Bot escolha 🤖</h2>
+                <select name="botEscolha" id="bot">
+                    <option value="pedra">🪨</option>
+                    <option value="papel">📄</option>
+                    <option value="tesoura">✂️</option>
+                </select>
+            </div>
+        </div>
+        <button onclick="game()" class="decide">JoKenPô!</button>
+        <script>
+            function game() {
+                const opcoes = ["pedra", "papel", "tesoura"];
+                let PlayerEscolha = document.getElementById("player").value;
+                let bot = Math.floor(Math.random() * 3);
+                let BotEscolha = opcoes[bot];
+                
+                if(PlayerEscolha === BotEscolha){
+                    alert("Empate!🤝🤝🤝");
+                    document.getElementById("bot").value = BotEscolha;
+                } else if(
+                    (PlayerEscolha === "pedra" && BotEscolha === "tesoura") || 
+                    (PlayerEscolha === "papel" && BotEscolha === "pedra") || 
+                    (PlayerEscolha === "tesoura" && BotEscolha === "papel")){
+                        alert("Você ganhou 🎉🎉🏆🏆");
+                        document.getElementById("bot").value = BotEscolha;
+                    } else {
+                        alert("O bot ganhou 💀💀💀");
+                        document.getElementById("bot").value = BotEscolha;
+                    }
+            }
+        </script>
+        
+</body>
+</html>
